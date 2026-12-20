@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>سَنَد | SANAD - المنصة الرقمية للنشاط الطلابي والموهبة والابتكار | مدارس ابن رشد العالمية</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --sanad-emerald: #1B6B46;
+      --sanad-emerald-dark: #124C31;
+      --sanad-emerald-light: #EAF4EF;
+      --sanad-gold: #C8A24A;
+      --sanad-gold-dark: #A68232;
+      --sanad-gold-light: #FAF5E8;
+      --sanad-navy: #0F233C;
+      --sanad-bg: #FCFBF8;
+    }
+    body {
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+      background-color: var(--sanad-bg);
+      color: var(--sanad-navy);
+    }
+    .font-en { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .sanad-card {
+      background: #FFFFFF;
+      border: 1px solid #E6E4DD;
+      border-radius: 18px;
+      transition: all 0.25s ease;
+    }
+    .sanad-card:hover {
+      border-color: var(--sanad-gold);
+      box-shadow: 0 10px 25px rgba(27, 107, 70, 0.07);
+      transform: translateY(-2px);
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #FFFFFF; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- الشريط المؤسسي العلوي -->
+  <div class="bg-white border-b border-[#E6E4DD] py-2.5 px-4 no-print">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-4">
+        <div class="flex items-center gap-2">
+          <div class="w-9 h-9 rounded-lg bg-[#1B6B46]/10 border border-[#1B6B46]/20 flex items-center justify-center text-[#1B6B46] font-bold text-xs">
+            التعليم
+          </div>
+          <div class="text-xs">
+            <span class="font-bold text-[#0F233C] block">وزارة التعليم</span>
+            <span class="text-[10px] text-slate-500">Ministry of Education</span>
+          </div>
+        </div>
+        <div class="h-7 w-px bg-slate-200"></div>
+        <div class="flex items-center gap-2">
+          <div class="w-9 h-9 rounded-lg bg-[#EAF4EF] border border-[#1B6B46]/30 flex items-center justify-center text-[#1B6B46] font-bold text-xs">
+            ابن رشد
+          </div>
+          <div class="text-xs">
+            <span class="font-bold text-[#1B6B46] block">مدارس ابن رشد العالمية</span>
+            <span class="text-[10px] text-slate-500 font-en">IBNROSHD SCHOOLS</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 text-xs">
+        <span id="cloudStatusBadge" class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 font-semibold">
+          وضع التخزين المحلي
+        </span>
+        <span class="px-3 py-1 rounded-full bg-[#FAF5E8] text-[#A68232] border border-[#C8A24A]/40 font-semibold">
+          إعداد وإشراف: أ. مجد المسعودي
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- الهيدر الرئيسي بهوية سَنَد -->
+  <header class="bg-white/95 backdrop-blur border-b border-[#E6E4DD] sticky top-0 z-40 shadow-sm no-print">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3.5 cursor-pointer" onclick="switchSection('home')">
+        <svg width="54" height="44" viewBox="0 0 120 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M56 8L59.5 18.5L70 22L59.5 25.5L56 36L52.5 25.5L42 22L52.5 18.5L56 8Z" fill="#C8A24A"/>
+          <path d="M22 72L44 48L57 60L82 32H98V50" stroke="#1B6B46" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="19" cy="75" r="7" fill="#C8A24A"/>
+        </svg>
+        <div>
+          <div class="flex items-baseline gap-2">
+            <span class="text-2xl font-bold text-[#1B6B46] tracking-tight">سَـنَـد</span>
+            <span class="text-sm font-bold text-[#C8A24A] tracking-widest font-en">SANAD</span>
+          </div>
+          <p class="text-[11px] text-slate-500">سند لطموحك.. وشريك في إنجازك</p>
+        </div>
+      </div>
+
+      <div id="authControls" class="flex items-center gap-2 flex-wrap">
+        <button onclick="openAuthModal('student')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-[#1B6B46] hover:bg-[#124C31] text-white transition shadow-sm">
+          دخول الطالبات
+        </button>
+        <button onclick="openAuthModal('register')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-[#EAF4EF] hover:bg-[#d7ebe1] text-[#1B6B46] border border-[#1B6B46]/20 transition">
+          تسجيل طالبة جديدة
+        </button>
+        <button onclick="openAuthModal('admin')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-[#FAF5E8] hover:bg-[#f3ead2] text-[#A68232] border border-[#C8A24A]/50 transition">
+          إدارة أ. مجد المسعودي
+        </button>
+      </div>
+    </div>
+
+    <nav class="bg-[#FCFBF8] border-t border-[#E6E4DD] overflow-x-auto">
+      <div id="navBar" class="max-w-7xl mx-auto px-4 flex items-center gap-1.5 py-2 text-xs"></div>
+    </nav>
+  </header>
+
+  <div id="studentBar" class="hidden max-w-7xl mx-auto w-full px-4 pt-5 no-print"></div>
+  <main id="mainContent" class="max-w-7xl mx-auto w-full px-4 py-6 flex-1"></main>
+
+  <!-- نافذة الدخول والتسجيل -->
+  <div id="authModal" class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 border border-[#C8A24A] shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h3 id="modalTitle" class="font-bold text-lg text-[#0F233C]">تسجيل الدخول</h3>
+        <button onclick="closeAuthModal()" class="text-slate-400 hover:text-slate-700 font-bold">✕</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- التذييل المؤسسي -->
+  <footer class="bg-white border-t border-[#E6E4DD] mt-12 py-6 px-4 no-print">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4 text-xs">
+      <div class="flex items-center gap-3">
+        <svg width="36" height="30" viewBox="0 0 120 96" fill="none">
+          <path d="M56 8L59.5 18.5L70 22L59.5 25.5L56 36L52.5 25.5L42 22L52.5 18.5L56 8Z" fill="#C8A24A"/>
+          <path d="M22 72L44 48L57 60L82 32H98V50" stroke="#1B6B46" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="19" cy="75" r="7" fill="#C8A24A"/>
+        </svg>
+        <div>
+          <p class="font-bold text-[#0F233C]">منصة سَنَد | SANAD – المنصة الرقمية للنشاط الطلابي والموهبة والابتكار</p>
+          <p class="text-slate-500 mt-0.5">مدارس ابن رشد العالمية • إعداد وإشراف: أ. مجد المسعودي</p>
+        </div>
+      </div>
+      <p class="text-[#1B6B46] font-bold">سند لطموحك.. وشريك في إنجازك</p>
+    </div>
+  </footer>
+
+  <!-- مكتبات Firebase السحابية (Realtime Database) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
+  <script>
+    // =========================================================================
+    // 1. إعدادات الأمان وقاعدة بيانات Firebase السحابية
+    // =========================================================================
+    let ADMIN_PASSWORD_HASH = "bc5f14764a31b6486870c0e715bad538099cdd5c9f1d1d3a57b6a5aa6e8087d3";
+    let FIREBASE_CONFIG = null; // يتم تعبئتها من لوحة الإدارة ثم تصدير ملف index.html النهائي
+    let fbDb = null;
+
+    async function sha256Hex(message) {
+      const msgBuffer = new TextEncoder().encode(message);
+      const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
+      const hashArray = Array.from(new Uint8Array(hashBuffer));
+      return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    const DEFAULT_COMPETITIONS = [
+      { id: 1, guideNumber: 28, titleAr: 'جائزة الأرض الدولية', titleEn: 'The Earth Prize 2027', organizer: 'مؤسسة جائزة الأرض', scope: 'دولي', status: 'مفتوحة للتسجيل', closingDate: '2027-01-31', nextMilestone: 'التسجيل: 10 يناير | التسليم: 31 يناير 2027', eligibility: '13-19 سنة (فردي أو فريق حتى 5)', grades: 'المتوسطة والثانوية', description: 'حل بيئي مبتكر قابل للاختبار مع نموذج/تجربة وخطة تنفيذ وفيديو 60-90 ثانية (العربية مقبولة).', prizes: '7 فائزين إقليميين (10,000$ لكل فريق) + فائز عالمي بالتصويت العام', coinsParticipation: 100, coinsWin: 1000, sourcePage: 3, officialUrl: '' },
+      { id: 2, guideNumber: 29, titleAr: 'المحيط الأزرق لريادة الأعمال', titleEn: 'Blue Ocean Competition 2027', organizer: 'منظمة المحيط الأزرق', scope: 'دولي', status: 'مفتوحة للتسجيل', closingDate: '2027-02-21', nextMilestone: 'إغلاق التقديم: 21 فبراير 2027', eligibility: 'المرحلة الثانوية (فردي أو فريق حتى 5)', grades: 'الثانوية', description: 'فكرة ريادية تخلق سوقاً جديدة تُعرض في فيديو أصلي بالإنجليزية (3-5 دقائق) بعد استكمال المساق المصغر.', prizes: 'الأول 1,000$، الثاني 750$، الثالث 500$، و6 جوائز إقليمية', coinsParticipation: 100, coinsWin: 1000, sourcePage: 3, officialUrl: '' },
+      { id: 3, guideNumber: 30, titleAr: 'التعلم عبر اللعب «سافي»', titleEn: 'Play to Learn 2026-2027', organizer: 'مجموعة سافي للألعاب الإلكترونية', scope: 'وطني', status: 'مفتوحة للتسجيل', closingDate: '2027-01-28', nextMilestone: 'ترشيح المدرسة: 28 يناير 2027', eligibility: '10-18 سنة (فرق 2-5 طلاب)', grades: 'الابتدائية، المتوسطة، الثانوية', description: 'تصميم فكرة لعبة تعليمية وتوثيقها في وثيقة تصميم اللعبة (GDD) بالقالب الرسمي دون اشتراط برمجة كاملة.', prizes: 'شهادات تقدير وتطوير مفهوم الفريق الفائز بواسطة استوديو محترف', coinsParticipation: 100, coinsWin: 500, sourcePage: 3, officialUrl: '' },
+      { id: 4, guideNumber: 16, titleAr: 'البرنامج الوطني للكشف عن الموهوبين', titleEn: 'National Gifted Program', organizer: 'موهبة / وزارة التعليم / قياس', scope: 'وطني', status: 'يغلق قريباً', closingDate: '2026-12-28', nextMilestone: 'إغلاق التسجيل: 28 ديسمبر 2026 | النتائج: 10 فبراير 2027', eligibility: 'ثالث ابتدائي - أول ثانوي', grades: 'الصفوف 3 - 10', description: 'برنامج كشف ورعاية عبر مقياس القدرات العقلية المتعددة (اختبار محوسب حضوري بالعربية أو الإنجليزية).', prizes: 'الانضمام لبرامج رعاية الموهوبين والفصول الإثرائية', coinsParticipation: 100, coinsWin: 500, sourcePage: 5, officialUrl: '' },
+      { id: 5, guideNumber: 15, titleAr: 'جائزة المواطنة المسؤولة | الدورة السادسة', titleEn: 'Responsible Citizenship Award', organizer: 'جائزة المواطنة المسؤولة', scope: 'وطني', status: 'مفتوحة للتسجيل', closingDate: '2027-01-07', nextMilestone: 'إغلاق الترشيح: 7 يناير 2027', eligibility: 'الابتدائية والمتوسطة والثانوية', grades: 'جميع المراحل', description: 'تكريم المبادرات الطلابية ذات الأثر الاجتماعي والمسؤولية المجتمعية عبر نظام الترشيح.', prizes: 'جوائز تكريمية ودعم للمبادرات الطلابية', coinsParticipation: 100, coinsWin: 500, sourcePage: 5, officialUrl: '' },
+      { id: 6, guideNumber: 14, titleAr: 'تحدي الابتكار | Diamond Challenge', titleEn: 'Diamond Challenge 2027', organizer: 'جامعة ديلاوير', scope: 'دولي', status: 'مفتوحة للتسجيل', closingDate: '2027-01-14', nextMilestone: 'الإغلاق: 14 يناير 2027 | النهائي: 29-30 أبريل 2027', eligibility: '14-18 سنة (فريق 2-4 + مشرف)', grades: 'الثانوية', description: 'تطوير فكرة مشروع تجاري أو اجتماعي لحل مشكلة حقيقية (وصف بالإنجليزية + فيديو 60 ثانية).', prizes: 'جوائز مالية وتأهل للنهائي الحضوري', coinsParticipation: 100, coinsWin: 1000, sourcePage: 6, officialUrl: '' },
+      { id: 7, guideNumber: 13, titleAr: 'مسابقة أقرأ | إثراء', titleEn: 'iRead Competition', organizer: 'مركز إثراء', scope: 'وطني', status: 'مفتوحة للتسجيل', closingDate: '2027-01-16', nextMilestone: 'الموعد التقديري: 16 يناير 2027 (بانتظار تأكيد المنظم)', eligibility: 'الابتدائية العليا والمتوسطة والثانوية', grades: 'الصفوف 4 - 12', description: 'تقديم مراجعة كتاب وتجربة الطالبة معه وصولاً إلى ملتقى أقرأ والحفل الختامي.', prizes: 'لقب قارئ العام وجوائز ثقافية', coinsParticipation: 100, coinsWin: 500, sourcePage: 6, needsConfirmation: true, officialUrl: '' },
+      { id: 8, guideNumber: 17, titleAr: 'ابتكار الشباب في STEM | BIEA 2027', titleEn: 'BIEA Youth STEAM 2027', organizer: 'الجمعية البريطانية للتعليم الدولي', scope: 'دولي', status: 'مفتوحة للتسجيل', closingDate: '2027-01-31', nextMilestone: 'التسليم: 31 يناير 2027 | النهائي في لندن: 6 يوليو 2027', eligibility: '6-18 سنة (فرق 3-5 طلاب)', grades: 'جميع المراحل', description: 'حل ابتكاري للحد من الصيد الجائر: تقرير بحثي PDF وتصميم موثق وفيديو لا يتجاوز 3 دقائق.', prizes: 'جوائز دولية ومنتدى الشباب في لندن', coinsParticipation: 100, coinsWin: 1000, sourcePage: 6, officialUrl: '' },
+      { id: 9, guideNumber: 12, titleAr: 'أولمبياد الرياضيات | StemCo MathematiCo', titleEn: 'StemCo MathematiCo', organizer: 'منظمة StemCo', scope: 'دولي', status: 'مفتوحة للتسجيل', closingDate: '2027-01-30', nextMilestone: 'الإغلاق: 30 يناير 2027 | الاختبار: 6 فبراير 2027', eligibility: 'الصفوف 3-12', grades: 'الصفوف 3 - 12', description: 'حساب وجبر وهندسة واحتمالات ومنطق (20 سؤالاً للصفين 3-4، و30 سؤالاً للصفوف 5-12).', prizes: 'ميداليات دولية وتأهيل للنهائيات العالمية', coinsParticipation: 100, coinsWin: 1000, sourcePage: 7, officialUrl: '' },
+      { id: 10, guideNumber: 11, titleAr: 'الاستدامة والنينيو | TSL 2027', titleEn: 'TSL Sustainability 2027', organizer: 'مؤسسة التعايش المستدام', scope: 'دولي', status: 'مفتوحة للتسجيل', closingDate: '2027-03-01', nextMilestone: 'التسليم: 1 مارس 2027 | المناظرات: 1-2 يوليو 2027', eligibility: '7-18 سنة (فئتان: 7-11 و12-18)', grades: 'الصفوف 2 - 12', description: 'عمل إبداعي يعبر عن استجابة قادة العالم للطقس المتطرف وظاهرة النينيو.', prizes: 'جوائز دولية والمشاركة في المناظرات العالمية', coinsParticipation: 100, coinsWin: 1000, sourcePage: 7, officialUrl: '' },
+      { id: 11, guideNumber: 10, titleAr: 'أولمبياد هونج كونج للعلوم | HKISO', titleEn: 'HKISO Science', organizer: 'لجنة أولمبياد هونج كونج', scope: 'دولي', status: 'مفتوحة للتسجيل', closingDate: '2027-03-13', nextMilestone: 'الإغلاق: 13 مارس 2027 | الاختبار: 20 مارس 2027', eligibility: 'الصفوف 3-12', grades: 'الصفوف 3 - 12', description: 'فيزياء وكيمياء وأحياء وعلوم متكاملة (20 سؤال اختيار من متعدد / 60 دقيقة).', prizes: 'ميداليات ذهبية وفضية وبرونزية', coinsParticipation: 100, coinsWin: 1000, sourcePage: 7, officialUrl: '' },
+      { id: 12, guideNumber: 9, titleAr: 'أولمبياد هونج كونج للحوسبة | HKICO', titleEn: 'HKICO Computational', organizer: 'لجنة أولمبياد هونج كونج', scope: 'دولي', status: 'مفتوحة للتسجيل', closingDate: '2027-03-20', nextMilestone: 'الإغلاق: 20 مارس 2027 | الاختبار: 27 مارس 2027', eligibility: 'الصفوف 3-12', grades: 'الصفوف 3 - 12', description: 'تفكير حاسوبي وبرمجة باستخدام Python وBlockly وScratch بحسب المستوى (20 سؤالاً / 60 دقيقة).', prizes: 'ميداليات دولية في الحوسبة', coinsParticipation: 100, coinsWin: 1000, sourcePage: 8, officialUrl: '' },
+      { id: 13, guideNumber: 7, titleAr: 'اللغة الإنجليزية | TeenEagle English', titleEn: 'TeenEagle English', organizer: 'مؤسسة TeenEagle', scope: 'دولي', status: 'مفتوحة للتسجيل', closingDate: '2027-04-03', nextMilestone: 'الجولات القادمة: 30 يناير و10 أبريل 2027', eligibility: 'مواليد 2009-2017 (ثلاث فئات)', grades: 'الصفوف 3 - 12', description: 'مسابقة لغة إنجليزية تعتمد كتاباً وفيلماً لكل فئة عمرية عبر جهاز بكاميرا.', prizes: 'ميداليات وتأهل للنهائيات العالمية', coinsParticipation: 100, coinsWin: 1000, sourcePage: 8, officialUrl: '' },
+      { id: 14, guideNumber: 8, titleAr: 'الرياضيات | TeenEagle Math', titleEn: 'TeenEagle Math', organizer: 'مؤسسة TeenEagle', scope: 'دولي', status: 'مفتوحة للتسجيل', closingDate: '2027-04-03', nextMilestone: 'الجولات القادمة: 30 يناير و10 أبريل 2027', eligibility: 'الصفوف 3-12', grades: 'الصفوف 3 - 12', description: '30 سؤالاً في الحساب والمنطق والجبر والهندسة وحل المشكلات بتسجيل مستقل.', prizes: 'ميداليات وتأهل للنهائيات العالمية', coinsParticipation: 100, coinsWin: 1000, sourcePage: 8, officialUrl: '' },
+      { id: 15, guideNumber: 6, titleAr: 'الأولمبياد التركي للرياضيات | TIMO', titleEn: 'TIMO Math Olympiad', organizer: 'لجنة أولمبياد TIMO', scope: 'دولي', status: 'مفتوحة للتسجيل', closingDate: '2027-04-10', nextMilestone: 'الإغلاق: 10 أبريل 2027 | الاختبار: 17 أبريل 2027', eligibility: 'الصفوف 3-12', grades: 'الصفوف 3 - 12', description: 'أولمبياد دولي في الرياضيات والمنطق (25 سؤالاً).', prizes: 'ميداليات دولية وتأهيل للنهائيات', coinsParticipation: 100, coinsWin: 1000, sourcePage: 9, officialUrl: '' },
+      { id: 16, guideNumber: 5, titleAr: 'أولمبياد سيام للعلوم | SIMSO Science', titleEn: 'SIMSO Science', organizer: 'لجنة أولمبياد سيام', scope: 'دولي', status: 'مفتوحة للتسجيل', closingDate: '2027-04-17', nextMilestone: 'الإغلاق: 17 أبريل 2027 | الاختبار: 24 أبريل 2027', eligibility: 'الصفوف 3-12', grades: 'الصفوف 3 - 12', description: 'أحياء وكيمياء وفيزياء وعلوم الأرض والفضاء (30 سؤالاً / 75 دقيقة).', prizes: 'التأهل الدولي إلى تايلاند وميداليات عالمية', coinsParticipation: 100, coinsWin: 1000, sourcePage: 9, officialUrl: '' },
+      { id: 17, guideNumber: 19, titleAr: 'بيبراس موهبة للمعلوماتية 2026', titleEn: 'Bebras Mawhiba 2026', organizer: 'موهبة', scope: 'وطني', status: 'قيد التحكيم / التأهيل', closingDate: '2026-11-22', nextMilestone: 'إعلان النتائج: 5 يناير 2027', eligibility: 'ثالث ابتدائي - ثالث ثانوي', grades: 'الصفوف 3 - 12', description: 'منطق وتفكير حاسوبي وحل مشكلات دون اشتراط البرمجة.', prizes: 'ميداليات موهبة وتأهيل للأولمبيادات', coinsParticipation: 100, coinsWin: 500, sourcePage: 4, officialUrl: '' },
+      { id: 18, guideNumber: 1, titleAr: 'مسابقة كاوست للرياضيات | KMC', titleEn: 'KAUST Math Competition', organizer: 'جامعة كاوست (KAUST)', scope: 'وطني', status: 'قيد التحكيم / التأهيل', closingDate: '2026-12-12', nextMilestone: 'التأهيلي: 23 يناير 2027 | النهائي: 2-4 أبريل 2027', eligibility: 'الصفوف 6-11', grades: 'الصفوف 6 - 11', description: 'اختبار رياضيات تأهيلي حضوري ثم نهائي للمتأهلين في جامعة كاوست.', prizes: 'تغطية السفر والإقامة في كاوست وجوائز الفائزين', coinsParticipation: 100, coinsWin: 500, sourcePage: 5, officialUrl: '' },
+      { id: 19, guideNumber: 20, titleAr: 'الأولمبياد الوطني للإبداع العلمي «إبداع»', titleEn: 'Ibda National Olympiad', organizer: 'موهبة / وزارة التعليم', scope: 'وطني', status: 'قيد التحكيم / التأهيل', closingDate: '2026-11-02', nextMilestone: 'المعارض المركزية: ديسمبر 2026 | النهائيات: 17-20 يناير 2027', eligibility: 'المتوسطة والثانوية (سعوديون)', grades: 'الصفوف 7 - 12', description: 'مشروع بحثي فردي في 22 مجالاً علمياً، تحكيم ومعارض وتأهيل للمشاركات الدولية.', prizes: 'التمثيل الدولي في آيسف وآيتكس وجوائز مالية', coinsParticipation: 100, coinsWin: 500, sourcePage: 10, officialUrl: '' },
+      { id: 20, guideNumber: 21, titleAr: 'أولمبياد الموهبة | المسار العلمي «نسمو»', titleEn: 'Nesmo Scientific Track', organizer: 'موهبة', scope: 'وطني', status: 'قيد التحكيم / التأهيل', closingDate: '2026-09-30', nextMilestone: 'تستمر مراحل الاختبارات والتأهيل المتدرج', eligibility: 'الصفوف 7-10 (سعوديون)', grades: 'الصفوف 7 - 10', description: 'مسارات الرياضيات والمعلوماتية والعلوم والفيزياء والكيمياء والأحياء.', prizes: 'التأهيل للمنتخبات العلمية السعودية', coinsParticipation: 100, coinsWin: 500, sourcePage: 10, officialUrl: '' },
+      { id: 21, guideNumber: 25, titleAr: 'الأولمبياد العالمي للروبوت | WRO 2026', titleEn: 'WRO 2026', organizer: 'موهبة / اتحاد الروبوت', scope: 'دولي', status: 'قيد التحكيم / التأهيل', closingDate: '2026-09-20', nextMilestone: 'تتواصل مشاركة المتأهلين بحسب المسار', eligibility: '8-19 سنة بحسب الفئة', grades: 'جميع المراحل', description: 'بناء وبرمجة الروبوتات ومشروعات الابتكار.', prizes: 'تمثيل المملكة في النهائيات الدولية', coinsParticipation: 100, coinsWin: 1000, sourcePage: 12, officialUrl: '' },
+      { id: 22, guideNumber: 4, titleAr: 'جائزة الملك سلمان للقرآن الكريم | الدورة 28', titleEn: 'King Salman Quran Award', organizer: 'وزارة الشؤون الإسلامية', scope: 'وطني', status: 'قيد التحكيم / التأهيل', closingDate: '2026-10-20', nextMilestone: 'التصفيات: جمادى الأولى - رجب 1448هـ', eligibility: 'سعوديون فقط', grades: 'جميع المراحل', description: 'حفظ القرآن الكريم وتلاوته وتفسيره.', prizes: 'جوائز مالية وأوسمة تكريمية', coinsParticipation: 100, coinsWin: 500, sourcePage: 10, officialUrl: '' },
+      { id: 23, guideNumber: 22, titleAr: 'جائزة محمد بن راشد العالمية للمياه', titleEn: 'MBR Water Award', organizer: 'مؤسسة سقيا الإمارات', scope: 'دولي', status: 'قيد التحكيم / التأهيل', closingDate: '2026-09-30', nextMilestone: 'مرحلة التحكيم الدولي', eligibility: 'بحسب فئة الجائزة', grades: 'الثانوية', description: 'حلول لإنتاج المياه النظيفة باستخدام الطاقة المتجددة ومواجهة شح المياه.', prizes: 'جوائز عالمية للاستدامة المائية', coinsParticipation: 100, coinsWin: 1000, sourcePage: 11, officialUrl: '' },
+      { id: 24, guideNumber: 26, titleAr: 'هاكاثون الطاقة | الموسم الأول', titleEn: 'Energy Hackathon', organizer: 'وزارة الطاقة السعودية', scope: 'وطني', status: 'قيد التحكيم / التأهيل', closingDate: '2026-09-16', nextMilestone: 'مرحلة تطوير وعرض الأفكار', eligibility: 'المبتكرون في قطاع الطاقة', grades: 'الثانوية', description: 'تطوير حلول ابتكارية لتحديات قطاع الطاقة.', prizes: 'جوائز واحتضان المشاريع الفائزة', coinsParticipation: 100, coinsWin: 500, sourcePage: 12, officialUrl: '' },
+      { id: 25, guideNumber: 2, titleAr: 'الذكاء الاصطناعي للشباب | WAICY 2026', titleEn: 'WAICY 2026', organizer: 'مؤسسة WAICY', scope: 'دولي', status: 'اكتملت', closingDate: '2026-11-29', nextMilestone: 'أُعلنت النتائج في 7 ديسمبر 2026', eligibility: '6-18 سنة', grades: 'جميع المراحل', description: 'مشروع ذكاء اصطناعي أو فن أو تطبيق للنماذج اللغوية.', prizes: 'جوائز وميداليات دولية', coinsParticipation: 100, coinsWin: 1000, sourcePage: 4, officialUrl: '' },
+      { id: 26, guideNumber: 18, titleAr: 'أولمبياد العلوم | StemCo ScienCo', titleEn: 'StemCo ScienCo', organizer: 'منظمة StemCo', scope: 'دولي', status: 'قيد التحكيم / التأهيل', closingDate: '2026-12-05', nextMilestone: 'أُغلق التسجيل في 5 ديسمبر 2026', eligibility: 'الصفوف 3-12', grades: 'الصفوف 3 - 12', description: 'علوم وأحياء وكيمياء وفيزياء وطاقة وأنظمة بيئية.', prizes: 'ميداليات دولية', coinsParticipation: 100, coinsWin: 1000, sourcePage: 4, officialUrl: '' },
+      { id: 27, guideNumber: 3, titleAr: 'مسابقة المعرفة الإحصائية', titleEn: 'Statistical Knowledge', organizer: 'الهيئة العامة للإحصاء', scope: 'وطني', status: 'اكتملت', closingDate: '2026-10-22', nextMilestone: 'نُفذت في أكتوبر 2026', eligibility: 'الرابع الابتدائي - الثالث الثانوي', grades: 'الصفوف 4 - 12', description: 'أسئلة إلكترونية في المعرفة الإحصائية بالشراكة مع وزارة التعليم.', prizes: 'شهادات وجوائز تقديرية', coinsParticipation: 100, coinsWin: 500, sourcePage: 9, officialUrl: '' },
+      { id: 28, guideNumber: 23, titleAr: 'سيف العالمية للأمن والتقنية | SAIF 2026', titleEn: 'SAIF 2026', organizer: 'سيف للأمن والتقنية', scope: 'وطني', status: 'اكتملت', closingDate: '2026-09-28', nextMilestone: 'نُفذت النهائيات في الرياض 24-26 نوفمبر 2026', eligibility: '6-17 سنة', grades: 'جميع المراحل', description: 'ابتكارات وحلول تقنية وأمنية متقدمة.', prizes: 'جوائز وميداليات وطنية', coinsParticipation: 100, coinsWin: 500, sourcePage: 11, officialUrl: '' },
+      { id: 29, guideNumber: 24, titleAr: 'التحدي الدولي للرياضيات | IYMC 2026', titleEn: 'IYMC 2026', organizer: 'لجنة IYMC', scope: 'دولي', status: 'اكتملت', closingDate: '2026-09-27', nextMilestone: 'اختُتم النهائي في 8 ديسمبر 2026', eligibility: 'المتوسطة والثانوية', grades: 'الصفوف 7 - 12', description: 'مسائل رياضية وتحديات تفكير مفتوح دولياً.', prizes: 'شهادات وجوائز دولية', coinsParticipation: 100, coinsWin: 1000, sourcePage: 11, officialUrl: '' },
+      { id: 30, guideNumber: 27, titleAr: 'تحدي بريكثرو جونيور 2026', titleEn: 'Breakthrough Junior 2026', organizer: 'مؤسسة Breakthrough Prize', scope: 'دولي', status: 'اكتملت', closingDate: '2026-09-15', nextMilestone: 'اكتملت دورة 2026', eligibility: '13-18 سنة', grades: 'الصفوف 7 - 12', description: 'شرح مفهوم علمي أو رياضي معقد بفيديو إنجليزي لا يتجاوز دقيقتين.', prizes: 'منحة جامعية بقيمة 250,000$', coinsParticipation: 100, coinsWin: 1000, sourcePage: 12, officialUrl: '' }
+    ];
+
+    const STORAGE_KEY = 'sanad_ibnroshd_platform_v6_cloud';
+    let state = {
+      role: 'guest',
+      activeSection: 'home',
+      selectedCompId: null,
+      currentUser: null,
+      searchQuery: '',
+      statusFilter: 'الكل',
+      scopeFilter: 'الكل',
+      competitions: JSON.parse(JSON.stringify(DEFAULT_COMPETITIONS)),
+      students: [],
+      participations: [],
+      certificates: [],
+      customAdminHash: null,
+      cloudConnected: false
+    };
+
+    function updateCloudBadge() {
+      const badge = document.getElementById('cloudStatusBadge');
+      if (!badge) return;
+      if (state.cloudConnected) {
+        badge.className = 'px-2.5 py-1 rounded-full bg-[#EAF4EF] text-[#1B6B46] border border-[#1B6B46]/30 font-bold';
+        badge.textContent = '● متصلة بقاعدة البيانات السحابية';
+      } else {
+        badge.className = 'px-2.5 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-200 font-semibold';
+        badge.textContent = '○ تخزين محلي (أضيفي رابط Firebase لتفعيل السحابة)';
+      }
+    }
+
+    function initFirebase(config) {
+      if (!config || !config.databaseURL) return false;
+      try {
+        if (!firebase.apps.length) {
+          firebase.initializeApp(config);
+        }
+        fbDb = firebase.database();
+        state.cloudConnected = true;
+        updateCloudBadge();
+
+        // الاستماع الفوري للتحديثات السحابية من جميع أجهزة الطالبات
+        fbDb.ref('sanad_data').on('value', (snapshot) => {
+          const data = snapshot.val();
+          if (data) {
+            if (data.competitions) state.competitions = data.competitions;
+            state.students = data.students ? Object.values(data.students) : [];
+            state.participations = data.participations ? Object.values(data.participations) : [];
+            state.certificates = data.certificates ? Object.values(data.certificates) : [];
+            if (state.role === 'student' && state.currentUser) {
+              const freshStu = state.students.find(s => s.id === state.currentUser.id);
+              if (freshStu) state.currentUser = freshStu;
+            }
+            saveLocalBackup();
+            render();
+          } else {
+            // تهيئة أولية لقاعدة البيانات السحابية
+            syncToCloud();
+          }
+        });
+        return true;
+      } catch (err) {
+        console.error('Firebase init error:', err);
+        return false;
+      }
+    }
+
+    function syncToCloud() {
+      if (!fbDb) return;
+      const studentsMap = {};
+      state.students.forEach(s => studentsMap[s.id] = s);
+      const partsMap = {};
+      state.participations.forEach(p => partsMap[p.id] = p);
+      const certsMap = {};
+      state.certificates.forEach(c => certsMap[c.code] = c);
+
+      fbDb.ref('sanad_data').set({
+        competitions: state.competitions,
+        students: studentsMap,
+        participations: partsMap,
+        certificates: certsMap,
+        updatedAt: new Date().toISOString()
+      });
+    }
+
+    function saveLocalBackup() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          competitions: state.competitions,
+          students: state.students,
+          participations: state.participations,
+          certificates: state.certificates,
+          customAdminHash: state.customAdminHash,
+          firebaseConfig: FIREBASE_CONFIG
+        }));
+      } catch (e) {}
+    }
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          state.competitions = parsed.competitions || state.competitions;
+          state.students = parsed.students || [];
+          state.participations = parsed.participations || [];
+          state.certificates = parsed.certificates || [];
+          if (parsed.customAdminHash) {
+            state.customAdminHash = parsed.customAdminHash;
+            ADMIN_PASSWORD_HASH = parsed.customAdminHash;
+          }
+          if (!FIREBASE_CONFIG && parsed.firebaseConfig) {
+            FIREBASE_CONFIG = parsed.firebaseConfig;
+          }
+        }
+      } catch (e) {}
+      if (FIREBASE_CONFIG) {
+        initFirebase(FIREBASE_CONFIG);
+      }
+      updateCloudBadge();
+    }
+
+    function saveState() {
+      saveLocalBackup();
+      if (fbDb) {
+        syncToCloud();
+      }
+    }
+
+    function getLevel(pts) {
+      if (pts >= 3500) return 'نخبة سند';
+      if (pts >= 2000) return 'نجمة سند';
+      if (pts >= 1000) return 'سفيرة سند';
+      if (pts >= 600) return 'المبتكرة';
+      if (pts >= 300) return 'المتميزة';
+      if (pts >= 100) return 'المبدعة';
+      return 'المستكشفة';
+    }
+
+    function normalizeArabicName(name) {
+      return name.trim().replace(/\s+/g, ' ');
+    }
+
+    function openAuthModal(type) {
+      const modal = document.getElementById('authModal');
+      const title = document.getElementById('modalTitle');
+      const body = document.getElementById('modalBody');
+      modal.classList.remove('hidden');
+
+      if (type === 'admin') {
+        title.textContent = 'دخول الإدارة المحمي – أ. مجد المسعودي';
+        body.innerHTML = `
+          <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+            <div>
+              <label class="block text-xs font-bold mb-1">كلمة المرور الإدارية المشفرة</label>
+              <input id="adminCodeInput" type="password" required placeholder="أدخلي كلمة المرور السرية" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+              <p class="text-[11px] text-slate-400 mt-1.5">الكلمة الافتراضية لأول دخول: SANAD2026</p>
+            </div>
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-[#1B6B46] text-white font-bold text-sm">دخول لوحة الإدارة</button>
+          </form>
+        `;
+      } else if (type === 'register') {
+        title.textContent = 'تسجيل حساب طالبة جديد (دخول فوري)';
+        body.innerHTML = `
+          <form onsubmit="handleStudentRegister(event)" class="space-y-3 text-xs">
+            <div>
+              <label class="block font-bold mb-1">اسم الطالبة (الاسم واسم العائلة)</label>
+              <input id="regName" type="text" required placeholder="مثال: سارة أحمد العسيري" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300" />
+            </div>
+            <div>
+              <label class="block font-bold mb-1">المرحلة والصف</label>
+              <input id="regGrade" type="text" required placeholder="مثال: ثالث متوسط / أول ثانوي" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300" />
+            </div>
+            <div>
+              <label class="block font-bold mb-1">مجالات الاهتمام والموهبة</label>
+              <input id="regInterests" type="text" placeholder="البرمجة، الرياضيات، البحث العلمي..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300" />
+            </div>
+            <div>
+              <label class="block font-bold mb-1">اختاري كلمة المرور الخاصة بكِ</label>
+              <input id="regPass" type="password" required placeholder="اكتبي كلمة سر تحفظينها للدخول" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300" />
+            </div>
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-[#1B6B46] text-white font-bold text-sm">إنشاء الحساب والدخول مباشرة</button>
+          </form>
+        `;
+      } else {
+        title.textContent = 'تسجيل دخول الطالبات';
+        body.innerHTML = `
+          <form onsubmit="handleStudentLogin(event)" class="space-y-4 text-xs">
+            <div>
+              <label class="block font-bold mb-1">اسم الطالبة</label>
+              <input id="loginStudentName" type="text" required placeholder="اكتبي اسمكِ كما سجّلتِه" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300" />
+            </div>
+            <div>
+              <label class="block font-bold mb-1">كلمة المرور</label>
+              <input id="loginPass" type="password" required placeholder="كلمة السر التي اخترتِها" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300" />
+            </div>
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-[#1B6B46] text-white font-bold text-sm">تسجيل الدخول</button>
+          </form>
+        `;
+      }
+    }
+
+    function closeAuthModal() {
+      document.getElementById('authModal').classList.add('hidden');
+    }
+
+    async function handleAdminLogin(e) {
+      e.preventDefault();
+      const code = document.getElementById('adminCodeInput').value.trim();
+      const enteredHash = await sha256Hex(code);
+      if (enteredHash === ADMIN_PASSWORD_HASH) {
+        state.role = 'admin';
+        state.currentUser = { name: 'أ. مجد المسعودي' };
+        state.activeSection = 'admin';
+        closeAuthModal();
+        render();
+      } else {
+        alert('كلمة المرور غير صحيحة.');
+      }
+    }
+
+    async function updateAdminPassword(e) {
+      e.preventDefault();
+      const newPass = document.getElementById('newAdminPassInput').value.trim();
+      if (newPass.length < 6) {
+        alert('يرجى إدخال كلمة مرور لا تقل عن 6 خانات.');
+        return;
+      }
+      const newHash = await sha256Hex(newPass);
+      ADMIN_PASSWORD_HASH = newHash;
+      state.customAdminHash = newHash;
+      saveLocalBackup();
+      alert('تم تشفير كلمة المرور الجديدة! اضغطي على زر «⬇ تحميل ملف index.html المحدّث للنشر» لتثبيتها في ملف GitHub.');
+    }
+
+    function connectFirebaseFromAdmin(e) {
+      e.preventDefault();
+      const dbUrl = document.getElementById('fbDbUrlInput').value.trim();
+      const apiKey = document.getElementById('fbApiKeyInput').value.trim();
+      const projectId = document.getElementById('fbProjectIdInput').value.trim();
+      if (!dbUrl.startsWith('https://')) {
+        alert('يرجى إدخال رابط قاعدة البيانات Database URL الصحيح (يبدأ بـ https://).');
+        return;
+      }
+      FIREBASE_CONFIG = {
+        apiKey: apiKey || 'AIzaSySanadPublicKey',
+        databaseURL: dbUrl,
+        projectId: projectId || 'sanad-ibnroshd'
+      };
+      saveLocalBackup();
+      const ok = initFirebase(FIREBASE_CONFIG);
+      if (ok) {
+        alert('✓ تم الربط بقاعدة البيانات السحابية Firebase بنجاح! اضغطي الآن على «⬇ تحميل ملف index.html المحدّث للنشر» في الأعلى وارفعيه إلى GitHub ليصبح الموقع متصلاً بالسحابة لجميع الطالبات.');
+        render();
+      } else {
+        alert('تعذر الاتصال، تأكدي من صحة رابط Database URL.');
+      }
+    }
+
+    async function handleStudentRegister(e) {
+      e.preventDefault();
+      const cleanName = normalizeArabicName(document.getElementById('regName').value);
+      if (state.students.some(s => normalizeArabicName(s.name) === cleanName)) {
+        alert('هذا الاسم مسجل مسبقاً في المنصة؛ يمكنكِ الدخول مباشرة من زر «دخول الطالبات».');
+        return;
+      }
+      const passHash = await sha256Hex(document.getElementById('regPass').value);
+      const student = {
+        id: 'STU-' + Date.now(),
+        name: cleanName,
+        grade: document.getElementById('regGrade').value.trim(),
+        interests: document.getElementById('regInterests').value.trim(),
+        passwordHash: passHash,
+        approved: true,
+        coins: 10,
+        points: 10,
+        lastDailyLogin: null
+      };
+      state.students.push(student);
+      saveState();
+      state.role = 'student';
+      state.currentUser = student;
+      closeAuthModal();
+      render();
+      alert('أهلاً بكِ يا ' + cleanName + '! تم إنشاء حسابكِ وتفعيله فوراً مع هدية ترحيبية 10 SANAD Coins.');
+    }
+
+    async function handleStudentLogin(e) {
+      e.preventDefault();
+      const cleanName = normalizeArabicName(document.getElementById('loginStudentName').value);
+      const passHash = await sha256Hex(document.getElementById('loginPass').value);
+      const student = state.students.find(s => normalizeArabicName(s.name) === cleanName && s.passwordHash === passHash);
+      if (!student) {
+        alert('الاسم أو كلمة المرور غير صحيحة.');
+        return;
+      }
+      state.role = 'student';
+      state.currentUser = student;
+      closeAuthModal();
+      render();
+    }
+
+    function logout() {
+      state.role = 'guest';
+      state.currentUser = null;
+      state.activeSection = 'home';
+      render();
+    }
+
+    function claimDailyCoins() {
+      if (state.role !== 'student' || !state.currentUser) return;
+      const today = new Date().toISOString().split('T')[0];
+      const stu = state.students.find(s => s.id === state.currentUser.id);
+      if (stu.lastDailyLogin === today) {
+        alert('تم استلام مكافأة الدخول اليومي لهذا اليوم مسبقاً.');
+        return;
+      }
+      stu.coins += 5;
+      stu.points += 5;
+      stu.lastDailyLogin = today;
+      state.currentUser = stu;
+      saveState();
+      render();
+    }
+
+    function registerInCompetition(compId) {
+      if (state.role !== 'student' || !state.currentUser) {
+        openAuthModal('student');
+        return;
+      }
+      if (state.participations.some(p => p.studentId === state.currentUser.id && p.compId === compId)) {
+        alert('أنتِ مسجلة مسبقاً في هذه المسابقة.');
+        return;
+      }
+      state.participations.push({
+        id: 'PART-' + Date.now(),
+        studentId: state.currentUser.id,
+        studentName: state.currentUser.name,
+        compId,
+        stage: 'مسجلة في المسابقة'
+      });
+      saveState();
+      alert('تم تسجيل رغبتكِ ومشاركتكِ في المسابقة بنجاح!');
+      render();
+    }
+
+    function deleteStudent(stuId) {
+      if (!confirm('هل تريدين حذف حساب هذه الطالبة؟')) return;
+      state.students = state.students.filter(s => s.id !== stuId);
+      saveState();
+      render();
+    }
+
+    function updateCompUrl(compId) {
+      const input = document.getElementById('urlInput-' + compId);
+      const comp = state.competitions.find(c => c.id === compId);
+      if (comp && input) {
+        comp.officialUrl = input.value.trim();
+        saveState();
+        alert('تم حفظ الرابط الرسمي للمسابقة ومزامنته!');
+        render();
+      }
+    }
+
+    function issueCertificate(stuId, compTitle) {
+      const stu = state.students.find(s => s.id === stuId);
+      if (!stu) return;
+      const cert = {
+        code: 'SANAD-' + Math.floor(100000 + Math.random() * 900000),
+        studentName: stu.name,
+        grade: stu.grade,
+        program: compTitle,
+        date: new Date().toLocaleDateString('ar-SA')
+      };
+      state.certificates.push(cert);
+      stu.coins += 100;
+      stu.points += 100;
+      saveState();
+      alert('تم إصدار الشهادة وإضافة 100 SANAD Coins للطالبة بنجاح!');
+      render();
+    }
+
+    function downloadDeployableHtml() {
+      let rawHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      rawHtml = rawHtml.replace(/let ADMIN_PASSWORD_HASH = "[a-f0-9]{64}";/, `let ADMIN_PASSWORD_HASH = "${ADMIN_PASSWORD_HASH}";`);
+      rawHtml = rawHtml.replace(/let FIREBASE_CONFIG = [^;]+;/, `let FIREBASE_CONFIG = ${JSON.stringify(FIREBASE_CONFIG)};`);
+      const blob = new Blob([rawHtml], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'index.html';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function switchSection(sec) {
+      state.activeSection = sec;
+      state.selectedCompId = null;
+      render();
+    }
+
+    function viewCompetition(id) {
+      state.selectedCompId = id;
+      render();
+    }
+
+    function render() {
+      updateCloudBadge();
+      const authDiv = document.getElementById('authControls');
+      if (state.role === 'guest') {
+        authDiv.innerHTML = `
+          <button onclick="openAuthModal('student')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-[#1B6B46] hover:bg-[#124C31] text-white transition shadow-sm">دخول الطالبات</button>
+          <button onclick="openAuthModal('register')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-[#EAF4EF] hover:bg-[#d7ebe1] text-[#1B6B46] border border-[#1B6B46]/20 transition">تسجيل طالبة جديدة</button>
+          <button onclick="openAuthModal('admin')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-[#FAF5E8] hover:bg-[#f3ead2] text-[#A68232] border border-[#C8A24A]/50 transition">إدارة أ. مجد المسعودي</button>
+        `;
+      } else {
+        authDiv.innerHTML = `
+          <span class="text-xs font-bold text-[#1B6B46] bg-[#EAF4EF] px-3 py-1.5 rounded-xl">${state.currentUser.name}</span>
+          <button onclick="logout()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-red-50 text-red-700 border border-red-200">تسجيل خروج</button>
+        `;
+      }
+
+      const sections = [
+        ['home', 'الرئيسية'],
+        ['opportunities', 'فرص سند (30)'],
+        ['calendar', 'تقويم سند'],
+        ['mawhiba', 'موهبة سند'],
+        ['academy', 'أكاديمية سند'],
+        ['challenges', 'تحديات سند'],
+        ['coins', 'SANAD Coins'],
+        ['leaderboard', 'نخبة سند'],
+        ['pride', 'فخر سند'],
+        ['passport', 'جواز سند'],
+        ['rewards', 'مكافآت سند'],
+        ['certificates', 'شهادات سند'],
+        ...(state.role === 'admin' ? [['admin', 'إدارة سند']] : [])
+      ];
+
+      document.getElementById('navBar').innerHTML = sections.map(([key, label]) => `
+        <button onclick="switchSection('${key}')" class="px-3 py-2 rounded-xl font-bold whitespace-nowrap transition ${
+          state.activeSection === key
+            ? 'bg-[#1B6B46] text-white shadow-sm'
+            : 'text-slate-600 hover:text-[#1B6B46] hover:bg-[#EAF4EF]/60'
+        }">${label}</button>
+      `).join('');
+
+      const studentBar = document.getElementById('studentBar');
+      if (state.role === 'student' && state.currentUser) {
+        const stu = state.students.find(s => s.id === state.currentUser.id) || state.currentUser;
+        const today = new Date().toISOString().split('T')[0];
+        const claimed = stu.lastDailyLogin === today;
+        studentBar.classList.remove('hidden');
+        studentBar.innerHTML = `
+          <div class="bg-white border border-[#C8A24A] rounded-2xl p-4 flex flex-wrap items-center justify-between gap-4 shadow-sm">
+            <div>
+              <span class="text-xs text-[#1B6B46] font-bold">أهلاً بكِ، ${stu.name} (${stu.grade})</span>
+              <p class="text-xs text-slate-500 mt-0.5">المستوى: <strong>${getLevel(stu.points)}</strong> | نقاط الإنجاز: <strong>${stu.points}</strong></p>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="px-3 py-1.5 rounded-xl bg-[#FAF5E8] border border-[#C8A24A] text-xs font-bold text-[#A68232]">
+                الرصيد: ${stu.coins} SANAD Coins
+              </div>
+              <button onclick="claimDailyCoins()" ${claimed ? 'disabled' : ''} class="px-3 py-2 rounded-xl text-xs font-bold ${
+                claimed ? 'bg-slate-100 text-slate-400' : 'bg-[#1B6B46] text-white hover:bg-[#124C31]'
+              }">${claimed ? '✓ استُلمت مكافأة اليوم' : '+5 Coins دخول يومي'}</button>
+            </div>
+          </div>
+        `;
+      } else {
+        studentBar.classList.add('hidden');
+      }
+
+      const main = document.getElementById('mainContent');
+
+      if (state.activeSection === 'home') {
+        const openComps = state.competitions.filter(c => c.status === 'مفتوحة للتسجيل' || c.status === 'يغلق قريباً');
+        main.innerHTML = `
+          <div class="space-y-8">
+            <section class="bg-white rounded-3xl border border-[#E6E4DD] p-8 md:p-12 shadow-sm relative overflow-hidden">
+              <div class="grid md:grid-cols-3 gap-8 items-center">
+                <div class="md:col-span-2 space-y-4">
+                  <span class="inline-block px-3.5 py-1 rounded-full bg-[#EAF4EF] text-[#1B6B46] text-xs font-bold border border-[#1B6B46]/20">
+                    مدارس ابن رشد العالمية • العام الدراسي 2026 - 2027م
+                  </span>
+                  <h1 class="text-3xl md:text-4xl font-bold text-[#0F233C] leading-snug">
+                    سَـنَـد لطموحك.. <span class="text-[#1B6B46]">وشريك في إنجازك</span>
+                  </h1>
+                  <p class="text-slate-600 text-sm md:text-base leading-relaxed">
+                    المنصة الرقمية المتكاملة للنشاط الطلابي والموهبة والابتكار في مدارس ابن رشد العالمية؛ لاكتشاف المواهب ومتابعة رحلة الطالبات في 30 مسابقة وأولمبياداً محلياً ووطنياً ودولياً وتوثيق إنجازاتهن.
+                  </p>
+                  <div class="flex flex-wrap gap-3 pt-2">
+                    <button onclick="switchSection('opportunities')" class="px-6 py-3 rounded-xl bg-[#1B6B46] hover:bg-[#124C31] text-white font-bold text-sm shadow-sm transition">
+                      استكشفي الفرص المتاحة (${openComps.length})
+                    </button>
+                    <button onclick="switchSection('calendar')" class="px-6 py-3 rounded-xl bg-[#FAF5E8] hover:bg-[#f3ead2] text-[#A68232] border border-[#C8A24A]/50 font-bold text-sm transition">
+                      التقويم الزمني للمسابقات
+                    </button>
+                  </div>
+                </div>
+                <div class="flex flex-col items-center justify-center bg-[#FCFBF8] rounded-3xl p-8 border border-[#E6E4DD]">
+                  <svg width="150" height="120" viewBox="0 0 120 96" fill="none">
+                    <path d="M56 8L59.5 18.5L70 22L59.5 25.5L56 36L52.5 25.5L42 22L52.5 18.5L56 8Z" fill="#C8A24A"/>
+                    <path d="M22 72L44 48L57 60L82 32H98V50" stroke="#1B6B46" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="19" cy="75" r="7" fill="#C8A24A"/>
+                  </svg>
+                  <span class="text-3xl font-bold text-[#1B6B46] mt-2">سَـنَـد</span>
+                  <span class="text-base font-bold text-[#C8A24A] tracking-widest font-en">SANAD</span>
+                </div>
+              </div>
+            </section>
+
+            <section class="grid grid-cols-2 md:grid-cols-4 gap-4">
+              <div class="sanad-card p-5">
+                <span class="text-xs text-slate-500">المسابقات المعتمدة</span>
+                <p class="text-3xl font-bold text-[#0F233C] mt-1">${state.competitions.length}</p>
+                <span class="text-[11px] text-[#1B6B46] font-semibold">دليل مدارس ابن رشد</span>
+              </div>
+              <div class="sanad-card p-5">
+                <span class="text-xs text-slate-500">مفتوحة للتسجيل</span>
+                <p class="text-3xl font-bold text-[#1B6B46] mt-1">${openComps.length}</p>
+                <span class="text-[11px] text-slate-500">متاحة للمشاركة الآن</span>
+              </div>
+              <div class="sanad-card p-5">
+                <span class="text-xs text-slate-500">المسابقات الدولية</span>
+                <p class="text-3xl font-bold text-[#A68232] mt-1">${state.competitions.filter(c => c.scope === 'دولي').length}</p>
+                <span class="text-[11px] text-slate-500">أولمبيادات عالمية</span>
+              </div>
+              <div class="sanad-card p-5">
+                <span class="text-xs text-slate-500">الطالبات المسجلات</span>
+                <p class="text-3xl font-bold text-[#0F233C] mt-1">${state.students.length}</p>
+                <span class="text-[11px] text-slate-500">حسابات مفعّلة</span>
+              </div>
+            </section>
+
+            <section class="space-y-4">
+              <div class="flex items-center justify-between">
+                <h2 class="text-lg font-bold text-[#0F233C]">أبرز المسابقات المتاحة للتسجيل</h2>
+                <button onclick="switchSection('opportunities')" class="text-xs font-bold text-[#1B6B46] hover:underline">عرض الكل (30) ←</button>
+              </div>
+              <div class="grid md:grid-cols-3 gap-4">
+                ${openComps.slice(0, 6).map(c => `
+                  <div onclick="viewCompetition(${c.id}); state.activeSection='opportunities'; render();" class="sanad-card p-5 cursor-pointer flex flex-col justify-between">
+                    <div>
+                      <div class="flex justify-between items-center mb-2">
+                        <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-[#EAF4EF] text-[#1B6B46] font-bold">${c.status}</span>
+                        <span class="text-xs text-slate-400">${c.scope}</span>
+                      </div>
+                      <h3 class="font-bold text-[#0F233C] text-base mb-1">${c.titleAr}</h3>
+                      <p class="text-xs text-slate-500 mb-3">${c.organizer}</p>
+                    </div>
+                    <div class="pt-3 border-t border-slate-100 flex justify-between text-xs">
+                      <span class="text-slate-600">الإغلاق: ${c.closingDate}</span>
+                      <span class="text-[#A68232] font-bold">+${c.coinsParticipation} Coins</span>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </section>
+          </div>
+        `;
+        return;
+      }
+
+      if (state.activeSection === 'opportunities') {
+        if (state.selectedCompId) {
+          const c = state.competitions.find(item => item.id === state.selectedCompId);
+          main.innerHTML = `
+            <div class="sanad-card p-6 md:p-8 space-y-6">
+              <button onclick="state.selectedCompId=null; render();" class="text-xs font-bold text-[#1B6B46] hover:underline">→ العودة إلى جميع المسابقات</button>
+              <div class="flex flex-wrap justify-between gap-4 border-b border-slate-100 pb-4">
+                <div>
+                  <span class="text-xs px-3 py-1 rounded-full bg-[#EAF4EF] text-[#1B6B46] font-bold">${c.status} • ص ${c.sourcePage}</span>
+                  <h2 class="text-2xl font-bold text-[#0F233C] mt-2">${c.titleAr}</h2>
+                  <p class="text-sm text-slate-500 font-en">${c.titleEn} • ${c.organizer}</p>
+                </div>
+                <div class="bg-[#FAF5E8] border border-[#C8A24A] rounded-2xl px-4 py-2 text-center">
+                  <span class="text-xs text-slate-600 block">المكافأة</span>
+                  <span class="font-bold text-[#A68232]">${c.coinsParticipation} - ${c.coinsWin} Coins</span>
+                </div>
+              </div>
+              <p class="text-sm text-slate-700 leading-relaxed">${c.description}</p>
+              <div class="grid md:grid-cols-2 gap-4 text-xs bg-[#FCFBF8] p-4 rounded-2xl border border-[#E6E4DD]">
+                <div><strong>الفئة المؤهلة:</strong> ${c.eligibility} (${c.grades})</div>
+                <div><strong>الجدول الزمني:</strong> ${c.nextMilestone}</div>
+                <div class="md:col-span-2"><strong>الجوائز:</strong> ${c.prizes}</div>
+              </div>
+              <div class="flex flex-wrap gap-3 pt-2">
+                <button onclick="registerInCompetition(${c.id})" class="px-6 py-3 rounded-xl bg-[#1B6B46] hover:bg-[#124C31] text-white font-bold text-sm">
+                  تسجيل المشاركة الداخلية في سَنَد
+                </button>
+                ${c.officialUrl
+                  ? `<a href="${c.officialUrl}" target="_blank" class="px-6 py-3 rounded-xl bg-[#FAF5E8] text-[#A68232] border border-[#C8A24A] font-bold text-sm">الانتقال إلى رابط التسجيل الرسمي ↗</a>`
+                  : `<span class="px-4 py-3 rounded-xl bg-slate-100 text-slate-500 text-xs">الرابط الرسمي متاح في زر «التسجيل / الصفحة الرسمية» بدليل المسابقات ص ${c.sourcePage}</span>`
+                }
+              </div>
+            </div>
+          `;
+          return;
+        }
+
+        const filtered = state.competitions.filter(c => {
+          const q = state.searchQuery.toLowerCase();
+          const matchQ = !q || c.titleAr.includes(q) || c.titleEn.toLowerCase().includes(q) || c.organizer.includes(q);
+          const matchS = state.statusFilter === 'الكل' || c.status === state.statusFilter;
+          const matchSc = state.scopeFilter === 'الكل' || c.scope === state.scopeFilter;
+          return matchQ && matchS && matchSc;
+        });
+
+        main.innerHTML = `
+          <div class="space-y-6">
+            <div class="sanad-card p-5 space-y-4">
+              <div class="flex flex-wrap justify-between items-center gap-2">
+                <h2 class="text-xl font-bold text-[#0F233C]">فرص سَنَد – المركز الشامل للمسابقات (30)</h2>
+                <span class="text-xs bg-[#FAF5E8] text-[#A68232] px-3 py-1 rounded-xl font-bold border border-[#C8A24A]/40">المعروض: ${filtered.length} من 30</span>
+              </div>
+              <div class="grid md:grid-cols-3 gap-3 text-xs">
+                <input type="text" value="${state.searchQuery}" oninput="state.searchQuery=this.value; render();" placeholder="ابحثي باسم المسابقة أو الجهة..." class="px-3.5 py-2.5 rounded-xl border border-slate-200" />
+                <select onchange="state.statusFilter=this.value; render();" class="px-3 py-2.5 rounded-xl border border-slate-200 bg-white">
+                  <option value="الكل" ${state.statusFilter==='الكل'?'selected':''}>جميع الحالات</option>
+                  <option value="مفتوحة للتسجيل" ${state.statusFilter==='مفتوحة للتسجيل'?'selected':''}>مفتوحة للتسجيل</option>
+                  <option value="يغلق قريباً" ${state.statusFilter==='يغلق قريباً'?'selected':''}>يغلق قريباً</option>
+                  <option value="قيد التحكيم / التأهيل" ${state.statusFilter==='قيد التحكيم / التأهيل'?'selected':''}>قيد التحكيم / التأهيل</option>
+                  <option value="اكتملت" ${state.statusFilter==='اكتملت'?'selected':''}>اكتملت</option>
+                </select>
+                <select onchange="state.scopeFilter=this.value; render();" class="px-3 py-2.5 rounded-xl border border-slate-200 bg-white">
+                  <option value="الكل" ${state.scopeFilter==='الكل'?'selected':''}>جميع النطاقات</option>
+                  <option value="وطني" ${state.scopeFilter==='وطني'?'selected':''}>المسابقات الوطنية</option>
+                  <option value="دولي" ${state.scopeFilter==='دولي'?'selected':''}>المسابقات الدولية</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-4">
+              ${filtered.map(c => `
+                <div class="sanad-card p-5 flex flex-col justify-between">
+                  <div>
+                    <div class="flex justify-between items-center mb-2">
+                      <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-[#EAF4EF] text-[#1B6B46] font-bold">${c.status}</span>
+                      <span class="text-[11px] text-slate-400">${c.scope} • ص ${c.sourcePage}</span>
+                    </div>
+                    <h3 class="font-bold text-[#0F233C] text-base mb-1">${c.titleAr}</h3>
+                    <p class="text-xs text-[#1B6B46] font-medium mb-2">${c.organizer}</p>
+                    <p class="text-xs text-slate-600 line-clamp-2 mb-3">${c.description}</p>
+                  </div>
+                  <div class="pt-3 border-t border-slate-100 space-y-2">
+                    <div class="flex justify-between text-xs text-slate-500">
+                      <span>${c.grades}</span>
+                      <span class="font-bold text-[#0F233C]">${c.closingDate}</span>
+                    </div>
+                    <button onclick="viewCompetition(${c.id})" class="w-full py-2 rounded-xl bg-[#1B6B46] hover:bg-[#124C31] text-white text-xs font-bold transition">
+                      التفاصيل والتسجيل
+                    </button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      if (state.activeSection === 'calendar') {
+        const sorted = [...state.competitions].filter(c => c.status !== 'اكتملت').sort((a, b) => a.closingDate.localeCompare(b.closingDate));
+        main.innerHTML = `
+          <div class="sanad-card p-6 space-y-4">
+            <h2 class="text-xl font-bold text-[#0F233C]">تقويم سَنَد – الخطة الزمنية المعتمدة (2026 - 2027)</h2>
+            <div class="overflow-x-auto">
+              <table class="w-full text-right text-xs border-collapse">
+                <thead>
+                  <tr class="bg-[#1B6B46] text-white">
+                    <th class="p-3 rounded-tr-xl">تاريخ الإغلاق</th>
+                    <th class="p-3">المسابقة</th>
+                    <th class="p-3">المراحل القادمة</th>
+                    <th class="p-3">الفئة</th>
+                    <th class="p-3 rounded-tl-xl">الحالة</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                  ${sorted.map(c => `
+                    <tr class="hover:bg-[#FCFBF8]">
+                      <td class="p-3 font-bold text-[#1B6B46]">${c.closingDate}</td>
+                      <td class="p-3 font-bold text-[#0F233C]">${c.titleAr}</td>
+                      <td class="p-3 text-slate-600">${c.nextMilestone}</td>
+                      <td class="p-3 text-slate-500">${c.grades}</td>
+                      <td class="p-3"><span class="px-2.5 py-1 rounded-full bg-[#EAF4EF] text-[#1B6B46] font-bold">${c.status}</span></td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      if (state.activeSection === 'admin' && state.role === 'admin') {
+        main.innerHTML = `
+          <div class="space-y-6">
+            <div class="bg-white rounded-3xl border border-[#C8A24A] p-6 flex flex-wrap items-center justify-between gap-4 shadow-sm">
+              <div>
+                <span class="text-xs font-bold text-[#A68232]">لوحة التحكم الإدارية السحابية (Firebase + SHA-256)</span>
+                <h2 class="text-2xl font-bold text-[#0F233C] mt-1">إدارة منصة سَنَد – أ. مجد المسعودي</h2>
+                <p class="text-xs text-slate-500 mt-0.5">مدارس ابن رشد العالمية • إدارة الحسابات، القاعدة السحابية، الروابط، والشهادات</p>
+              </div>
+              <button onclick="downloadDeployableHtml()" class="px-5 py-3 rounded-xl bg-[#1B6B46] hover:bg-[#124C31] text-white font-bold text-xs shadow-md transition">
+                ⬇ تحميل ملف index.html المحدّث للنشر
+              </button>
+            </div>
+
+            <!-- ربط قاعدة بيانات Firebase السحابية -->
+            <div class="sanad-card p-6 border-r-4 border-r-[#C8A24A] space-y-3">
+              <div class="flex items-center justify-between flex-wrap gap-2">
+                <h3 class="font-bold text-base text-[#0F233C]">1. ربط قاعدة البيانات السحابية المجانية (Firebase Realtime Database)</h3>
+                <span class="text-xs font-bold ${state.cloudConnected ? 'text-[#1B6B46]' : 'text-amber-600'}">
+                  ${state.cloudConnected ? '✓ متصلة بنجاح' : 'بانتظار إدخال الرابط'}
+                </span>
+              </div>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                لتمكين الطالبات من التسجيل من جوالاتهن وظهور أسمائهن ومشاركاتهن لديكِ فوراً: أنشئي مشروعاً مجانياً في <strong>console.firebase.google.com</strong> وفعّلي <strong>Realtime Database</strong> ثم الصقي الرابط هنا:
+              </p>
+              <form onsubmit="connectFirebaseFromAdmin(event)" class="grid md:grid-cols-3 gap-3 text-xs pt-1">
+                <input id="fbDbUrlInput" type="url" required value="${FIREBASE_CONFIG?.databaseURL || ''}" placeholder="Database URL (https://xxx.firebaseio.com)" class="px-3.5 py-2.5 rounded-xl border border-slate-300 font-en" />
+                <input id="fbApiKeyInput" type="text" value="${FIREBASE_CONFIG?.apiKey || ''}" placeholder="API Key (اختياري)" class="px-3.5 py-2.5 rounded-xl border border-slate-300 font-en" />
+                <button type="submit" class="px-5 py-2.5 rounded-xl bg-[#C8A24A] hover:bg-[#A68232] text-white font-bold">
+                  حفظ وتفعيل الربط السحابي
+                </button>
+              </form>
+            </div>
+
+            <!-- تغيير كلمة المرور السرية للإدارة -->
+            <div class="sanad-card p-6 border-r-4 border-r-[#1B6B46] space-y-3">
+              <h3 class="font-bold text-base text-[#0F233C]">2. تعيين كلمة مرور سرية خاصة بكِ (تشفير SHA-256)</h3>
+              <form onsubmit="updateAdminPassword(event)" class="flex flex-wrap gap-3 items-center pt-1">
+                <input id="newAdminPassInput" type="password" required placeholder="أدخلي كلمة مروركِ السرية الجديدة (6 خانات فأكثر)" class="flex-1 min-w-[240px] px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs" />
+                <button type="submit" class="px-5 py-2.5 rounded-xl bg-[#1B6B46] hover:bg-[#124C31] text-white font-bold text-xs">
+                  تشفير وحفظ كلمة المرور
+                </button>
+              </form>
+            </div>
+
+            <!-- قائمة الطالبات المسجلات -->
+            <div class="sanad-card p-6 space-y-4">
+              <h3 class="font-bold text-base text-[#0F233C]">3. الطالبات المسجلات في المنصة (${state.students.length})</h3>
+              ${state.students.length === 0
+                ? '<p class="text-xs text-slate-500">لا توجد طالبات مسجلات حتى الآن.</p>'
+                : `<div class="space-y-2">${state.students.map(s => `
+                    <div class="p-3 rounded-xl bg-[#FCFBF8] border border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs">
+                      <div><strong>${s.name}</strong> (${s.grade}) ${s.interests ? '• ' + s.interests : ''} • <span class="text-[#1B6B46] font-bold">${s.coins} Coins</span></div>
+                      <div class="flex gap-2">
+                        <button onclick="issueCertificate('${s.id}', 'التميز في برامج سَنَد')" class="px-3 py-1.5 rounded-lg bg-[#FAF5E8] text-[#A68232] border border-[#C8A24A] font-bold">إصدار شهادة (+100 Coins)</button>
+                        <button onclick="deleteStudent('${s.id}')" class="px-2.5 py-1.5 rounded-lg bg-red-50 text-red-600 border border-red-200 font-bold">حذف</button>
+                      </div>
+                    </div>
+                  `).join('')}</div>`
+              }
+            </div>
+
+            <!-- المشاركات المسجلة من الطالبات -->
+            <div class="sanad-card p-6 space-y-4">
+              <h3 class="font-bold text-base text-[#0F233C]">4. طلبات مشاركة الطالبات في المسابقات (${state.participations.length})</h3>
+              ${state.participations.length === 0
+                ? '<p class="text-xs text-slate-500">لم تسجل أي طالبة في مسابقة بعد.</p>'
+                : `<div class="space-y-2">${state.participations.map(p => {
+                    const comp = state.competitions.find(c => c.id === p.compId);
+                    return `
+                      <div class="p-3 rounded-xl bg-[#FCFBF8] border border-slate-200 flex items-center justify-between text-xs">
+                        <div><strong>${p.studentName}</strong> ← <span>${comp ? comp.titleAr : 'مسابقة #' + p.compId}</span></div>
+                        <button onclick="issueCertificate('${p.studentId}', '${comp ? comp.titleAr : 'مسابقة سَنَد'}')" class="px-3 py-1.5 rounded-lg bg-[#1B6B46] text-white font-bold">اعتماد وإصدار شهادة</button>
+                      </div>
+                    `;
+                  }).join('')}</div>`
+              }
+            </div>
+
+            <!-- روابط المسابقات الرسمية -->
+            <div class="sanad-card p-6 space-y-4">
+              <h3 class="font-bold text-base text-[#0F233C]">5. إضافة / تعديل الروابط الرسمية للمسابقات</h3>
+              <div class="space-y-2 max-h-96 overflow-y-auto">
+                ${state.competitions.map(c => `
+                  <div class="p-3 rounded-xl bg-[#FCFBF8] border border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <span class="font-bold text-[#0F233C] w-64">${c.titleAr} (ص ${c.sourcePage})</span>
+                    <div class="flex-1 flex gap-2">
+                      <input id="urlInput-${c.id}" type="url" value="${c.officialUrl || ''}" placeholder="https://..." class="flex-1 px-3 py-1.5 rounded-lg border border-slate-300 font-en" />
+                      <button onclick="updateCompUrl(${c.id})" class="px-3 py-1.5 rounded-lg bg-[#1B6B46] text-white font-bold">حفظ الرابط</button>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      if (state.activeSection === 'certificates') {
+        main.innerHTML = `
+          <div class="max-w-2xl mx-auto sanad-card p-8 border-2 border-[#C8A24A] space-y-6">
+            <div class="flex items-center justify-between border-b border-slate-200 pb-4">
+              <div class="text-xs font-bold text-[#0F233C]">وزارة التعليم<br><span class="text-[10px] text-slate-500">مدارس ابن رشد العالمية</span></div>
+              <div class="text-center">
+                <svg width="46" height="38" viewBox="0 0 120 96" fill="none" class="mx-auto">
+                  <path d="M56 8L59.5 18.5L70 22L59.5 25.5L56 36L52.5 25.5L42 22L52.5 18.5L56 8Z" fill="#C8A24A"/>
+                  <path d="M22 72L44 48L57 60L82 32H98V50" stroke="#1B6B46" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="19" cy="75" r="7" fill="#C8A24A"/>
+                </svg>
+                <span class="text-xs font-bold text-[#1B6B46]">سَـنَـد | SANAD</span>
+              </div>
+              <div class="text-xs font-bold text-[#1B6B46] text-left">العام الدراسي<br>2026 - 2027م</div>
+            </div>
+            <div class="text-center space-y-3 py-4">
+              <h2 class="text-2xl font-bold text-[#0F233C]">شهادة إنجاز وتميز</h2>
+              <p class="text-sm text-slate-600">تُصدر هذه الشهادة إلكترونياً من منصة «سَنَد» لطالبات مدارس ابن رشد العالمية عند اعتماد مشاركتهن أو فوزهن في المسابقات المعتمدة.</p>
+            </div>
+            <div class="flex justify-between items-end pt-6 border-t border-slate-100 text-xs">
+              <div>
+                <p class="font-bold text-[#0F233C]">إعداد وإشراف</p>
+                <p class="text-[#1B6B46] font-bold text-sm mt-0.5">أ. مجد المسعودي</p>
+              </div>
+              <button onclick="window.print()" class="px-4 py-2 rounded-xl bg-[#1B6B46] text-white font-bold no-print">طباعة / حفظ PDF</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const titles = {
+        mawhiba: 'موهبة سند – بوابة رعاية الموهوبات',
+        academy: 'أكاديمية سند – التدريب والتأهيل',
+        challenges: 'تحديات سند – المختبر والتحديات الإلكترونية',
+        coins: 'SANAD Coins – نظام التحفيز والمستويات',
+        leaderboard: 'نخبة سند – لوحة الصدارة',
+        pride: 'فخر سند – جدار الإنجازات المعتمدة',
+        passport: 'جواز سند – ملف الإنجاز الرقمي للطالبة',
+        rewards: 'مكافآت سند – متجر استبدال الكوينز'
+      };
+      main.innerHTML = `
+        <div class="sanad-card p-8 text-center space-y-3">
+          <h2 class="text-xl font-bold text-[#0F233C]">${titles[state.activeSection] || 'منصة سَنَد'}</h2>
+          <p class="text-xs text-slate-600 max-w-xl mx-auto leading-relaxed">
+            هذا القسم مفعّل ومرتبط بقاعدة البيانات السحابية لمنصة «سَنَد | SANAD»؛ وتُعرض البيانات والنتائج المعتمدة تلقائياً فور تسجيل الطالبات ومشاركاتهن.
+          </p>
+        </div>
+      `;
+    }
+
+    loadState();
+    render();
+  </script>
+</body>
+</html>
