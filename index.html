@@ -155,7 +155,7 @@
     // 1. إعدادات الأمان وقاعدة بيانات Firebase السحابية
     // =========================================================================
     let ADMIN_PASSWORD_HASH = "bc5f14764a31b6486870c0e715bad538099cdd5c9f1d1d3a57b6a5aa6e8087d3";
-    let FIREBASE_CONFIG = null; // يتم تعبئتها من لوحة الإدارة ثم تصدير ملف index.html النهائي
+    let FIREBASE_CONFIG = {"apiKey": "AIzaSySanadPublicKey", "databaseURL": "https://sanad-a0582-default-rtdb.europe-west1.firebasedatabase.app", "projectId": "sanad-a0582"}; // يتم تعبئتها من لوحة الإدارة ثم تصدير ملف index.html النهائي
     let fbDb = null;
 
     async function sha256Hex(message) {
